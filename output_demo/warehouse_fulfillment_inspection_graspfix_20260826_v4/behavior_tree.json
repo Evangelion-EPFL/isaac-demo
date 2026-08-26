@@ -1,0 +1,90 @@
+{
+  "type": "Sequence",
+  "name": "MissionSequence",
+  "children": [
+    {
+      "type": "TaskLeaf",
+      "id": "palletize_single_box",
+      "task_type": "palletize",
+      "actor": "ur10_01",
+      "business_zone": "fulfillment_workcell"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "dispatch_spot_after_palletized",
+      "task_type": "wait_event",
+      "actor": null,
+      "business_zone": "dispatch"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "clear_workcell_edge",
+      "task_type": "navigate",
+      "actor": "spot",
+      "business_zone": "safety_staging"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "leave_workcell_safely",
+      "task_type": "navigate",
+      "actor": "spot",
+      "business_zone": "safety_staging"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "navigate_pallet_inspection",
+      "task_type": "navigate",
+      "actor": "spot",
+      "business_zone": "receiving_aisle"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "inspect_pallet",
+      "task_type": "inspect",
+      "actor": "spot",
+      "business_zone": "pallet_inspection"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "enter_inspection_aisle",
+      "task_type": "navigate",
+      "actor": "spot",
+      "business_zone": "pallet_inspection"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "navigate_workcell_inspection",
+      "task_type": "navigate",
+      "actor": "spot",
+      "business_zone": "pallet_inspection"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "inspect_workcell",
+      "task_type": "inspect",
+      "actor": "spot",
+      "business_zone": "pallet_inspection"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "navigate_outbound_rack",
+      "task_type": "navigate",
+      "actor": "spot",
+      "business_zone": "workcell"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "inspect_outbound_rack",
+      "task_type": "inspect",
+      "actor": "spot",
+      "business_zone": "workcell"
+    },
+    {
+      "type": "TaskLeaf",
+      "id": "return_dispatch",
+      "task_type": "navigate",
+      "actor": "spot",
+      "business_zone": "dispatch"
+    }
+  ]
+}

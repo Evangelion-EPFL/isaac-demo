@@ -1,0 +1,1159 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Warehouse"
+    {
+        def Cube "Floor" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+            double size = 1
+            float3 xformOp:scale = (30, 14, 0.16)
+            double3 xformOp:translate = (-10, 1, -0.08)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ReceivingDock" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.25, 0.3, 0.34)]
+            double size = 1
+            float3 xformOp:scale = (5, 2, 0.24)
+            double3 xformOp:translate = (-5, -4.5, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "OutboundDock" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.25, 0.3, 0.34)]
+            double size = 1
+            float3 xformOp:scale = (5, 2, 0.24)
+            double3 xformOp:translate = (-4, 6, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def "RackBank_A_0"
+        {
+            def Cube "PostL" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-17.7, -2.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "PostR" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-14.3, -2.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-16, -2.5, 0.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-17.1, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-16, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-14.900000000000002, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-16, -2.5, 1.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-17.1, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-16, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-14.900000000000002, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-16, -2.5, 2.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-17.1, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-16, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-14.900000000000002, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "RackBank_A_1"
+        {
+            def Cube "PostL" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-12.7, -2.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "PostR" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-9.3, -2.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-11, -2.5, 0.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-12.1, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-11, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-9.899999999999999, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-11, -2.5, 1.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-12.1, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-11, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-9.899999999999999, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-11, -2.5, 2.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-12.1, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-11, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-9.899999999999999, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "RackBank_A_2"
+        {
+            def Cube "PostL" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-7.7, -2.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "PostR" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-4.3, -2.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-6, -2.5, 0.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-7.1, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-6, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-4.8999999999999995, -2.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-6, -2.5, 1.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-7.1, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-6, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-4.8999999999999995, -2.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-6, -2.5, 2.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-7.1, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-6, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-4.8999999999999995, -2.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "RackBank_B_0"
+        {
+            def Cube "PostL" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-17.7, 4.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "PostR" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-14.3, 4.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-16, 4.5, 0.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-17.1, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-16, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-14.900000000000002, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-16, 4.5, 1.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-17.1, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-16, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-14.900000000000002, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-16, 4.5, 2.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-17.1, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-16, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-14.900000000000002, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "RackBank_B_1"
+        {
+            def Cube "PostL" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-12.7, 4.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "PostR" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-9.3, 4.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-11, 4.5, 0.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-12.1, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-11, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-9.899999999999999, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-11, 4.5, 1.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-12.1, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-11, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-9.899999999999999, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-11, 4.5, 2.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-12.1, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-11, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-9.899999999999999, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def "RackBank_B_2"
+        {
+            def Cube "PostL" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-7.7, 4.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "PostR" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.08, 0.1, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.35, 3)
+                double3 xformOp:translate = (-4.3, 4.5, 1.5)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-6, 4.5, 0.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-7.1, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-6, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_0_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-4.8999999999999995, 4.5, 0.8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-6, 4.5, 1.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-7.1, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-6, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_1_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-4.8999999999999995, 4.5, 1.7999999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Shelf_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.35, 0.22, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (3.5, 0.45, 0.12)
+                double3 xformOp:translate = (-6, 4.5, 2.45)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_0" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-7.1, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_1" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-6, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "Carton_2_2" (
+                prepend apiSchemas = ["PhysicsCollisionAPI"]
+            )
+            {
+                color3f[] primvars:displayColor = [(0.55, 0.32, 0.12)]
+                double size = 1
+                float3 xformOp:scale = (0.75, 0.65, 0.65)
+                double3 xformOp:translate = (-4.8999999999999995, 4.5, 2.8000000000000003)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+        }
+
+        def Cube "ReceivingPallet" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.36, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (2.2, 1.5, 0.24)
+            double3 xformOp:translate = (-10, 0, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ReceivingPallet_Box_0_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-10.65, -0.4, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ReceivingPallet_Box_0_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-10, -0.4, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ReceivingPallet_Box_0_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-9.35, -0.4, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ReceivingPallet_Box_1_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-10.65, 0.4, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ReceivingPallet_Box_1_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-10, 0.4, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ReceivingPallet_Box_1_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-9.35, 0.4, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WorkcellPallet" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.36, 0.14)]
+            double size = 1
+            float3 xformOp:scale = (2.2, 1.5, 0.24)
+            double3 xformOp:translate = (-14, 2, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WorkcellPallet_Box_0_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-14.65, 1.6, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WorkcellPallet_Box_0_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-14, 1.6, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WorkcellPallet_Box_0_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-13.35, 1.6, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WorkcellPallet_Box_1_0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-14.65, 2.4000000000000004, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WorkcellPallet_Box_1_1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-14, 2.4000000000000004, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WorkcellPallet_Box_1_2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            color3f[] primvars:displayColor = [(0.72, 0.42, 0.16)]
+            double size = 1
+            float3 xformOp:scale = (0.55, 0.6, 1)
+            double3 xformOp:translate = (-13.35, 2.4000000000000004, 0.65)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "InspectionZone"
+        {
+            color3f[] primvars:displayColor = [(0.12, 0.45, 0.28)]
+            double size = 1
+            float3 xformOp:scale = (3.6, 3, 0.03)
+            double3 xformOp:translate = (-14, 2, 0.015)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "DispatchLane"
+        {
+            color3f[] primvars:displayColor = [(0.1, 0.32, 0.58)]
+            double size = 1
+            float3 xformOp:scale = (3, 2.5, 0.04)
+            double3 xformOp:translate = (-4, 2, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

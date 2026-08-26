@@ -1,0 +1,122 @@
+scenario:
+  name: warehouse_inspection_01
+  description: Spot performs an autonomous inspection route through receiving, pallet, workcell, and outbound zones.
+
+environment:
+  # Geometry-only runtime stage keeps the SDG render deterministic while the
+  # completed full Warehouse remains available for physics/asset validation.
+  usd: /workspace/warehouse_demo/assets/warehouse_sdg_stage.usda
+
+assets:
+  allow_unresolved: true
+  max_unresolved: 200
+  required_prims:
+    - Floor
+    - RackBank_A_0
+    - ReceivingPallet
+  required_files:
+    - /assets/Isaac/6.0/Isaac/Robots/BostonDynamics/spot/spot.usd
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_policy.pt
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml
+
+simulation:
+  physics_dt: 0.002
+  app_dt: 0.02
+  device: cuda
+  warmup_seconds: 2.0
+  max_duration_seconds: 60.0
+
+actors:
+  spot:
+    type: spot
+    spawn:
+      position: [-2.0, 0.0, 0.8]
+      yaw_degrees: 0.0
+    controller:
+      type: spot_flat_terrain_policy
+      max_forward_speed_mps: 0.75
+      max_lateral_speed_mps: 0.35
+      max_yaw_rate_rps: 0.75
+
+tasks:
+  - id: dispatch
+    type: wait
+    duration_seconds: 1.0
+    message: "Dispatch received: begin warehouse inspection."
+
+  - id: navigate_receiving
+    type: navigate
+    actor: spot
+    target: [-6.0, 0.0]
+    tolerance_m: 0.50
+    business_zone: receiving
+
+  - id: inspect_pallet_station
+    type: inspect
+    actor: spot
+    # Stand off from the pallet face; the target is intentionally not inside
+    # the pallet collider.
+    target: [-8.0, 1.5]
+    tolerance_m: 0.50
+    duration_seconds: 2.0
+    business_zone: pallet_station
+
+  - id: navigate_workcell
+    type: navigate
+    actor: spot
+    target: [-8.5, 3.0]
+    tolerance_m: 0.50
+    business_zone: workcell
+
+  - id: inspect_workcell
+    type: inspect
+    actor: spot
+    duration_seconds: 2.0
+    business_zone: workcell
+
+  - id: navigate_outbound
+    type: navigate
+    actor: spot
+    target: [-8.5, 5.5]
+    tolerance_m: 0.50
+    business_zone: outbound
+
+  - id: return_dispatch
+    type: navigate
+    actor: spot
+    target: [-3.5, 1.5]
+    tolerance_m: 0.50
+    business_zone: dispatch
+
+success:
+  - type: all_tasks_completed
+
+failure:
+  - type: robot_fallen
+    actor: spot
+    min_height_m: 0.25
+    max_tilt_degrees: 60.0
+  - type: timeout
+    seconds: 60.0
+
+evaluation:
+  min_task_completion_ratio: 1.0
+  min_waypoint_success_ratio: 1.0
+  min_inspection_completion_ratio: 1.0
+  min_route_efficiency: 0.60
+  max_duration_seconds: 60.0
+  max_final_waypoint_error_m: 0.50
+  min_robot_height_m: 0.25
+  max_robot_tilt_degrees: 60.0
+
+recording:
+  capture_hz: 10
+  resolution: [1280, 720]
+  rgb: true
+  depth: true
+  semantic_segmentation: false
+  make_video: true
+  camera:
+    position: [2.0, -12.0, 8.0]
+    look_at: [-10.0, 1.0, 0.9]
+    focal_length: 28.0

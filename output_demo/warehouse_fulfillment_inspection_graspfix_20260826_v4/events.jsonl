@@ -1,0 +1,104 @@
+{"sim_time_s": 0.0, "event": "SCENARIO_START", "scenario": "warehouse_fulfillment_inspection_01"}
+{"sim_time_s": 0.05, "event": "CONVEYOR_STARTED", "actor": "conveyor_01", "mode": "official_graph", "speed_mps": 0.35, "pickup_zone": [-3.75, -0.1, 0.6]}
+{"sim_time_s": 0.05, "event": "TASK_STARTED", "task_id": "palletize_single_box", "task_type": "palletize", "business_zone": "fulfillment_workcell"}
+{"sim_time_s": 0.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-5.25, -0.1, 0.615], "travel_m": 0.0, "state": "conveyor"}
+{"sim_time_s": 1.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-4.6596, -0.1001, 0.6], "travel_m": 0.5904, "state": "conveyor"}
+{"sim_time_s": 2.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-4.0149, -0.1001, 0.6], "travel_m": 1.2351, "state": "conveyor"}
+{"sim_time_s": 2.3, "event": "BOX_ENTERED_PICKUP_ZONE", "actor": "box_01", "zone": "pickup_zone", "position": [-3.8214945793151855, -0.10007413476705551, 0.6000000238418579], "travel_m": 1.4285, "pickup_time_s": 2.3}
+{"sim_time_s": 2.3, "event": "BOX_ALIGNED_FOR_PICK", "actor": "box_01", "position": [-3.8214945793151855, -0.10007413476705551, 0.6000000238418579]}
+{"sim_time_s": 2.3, "event": "UR10_PICK_START", "actor": "ur10_01", "object": "box_01"}
+{"sim_time_s": 3.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 4.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 5.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 6.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 7.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 8.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 9.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 10.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 11.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 12.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 13.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 14.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 15.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 16.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 17.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 18.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 19.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 20.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 21.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 22.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 23.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 24.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 25.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 26.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 27.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "state": "pickup_zone"}
+{"sim_time_s": 27.75, "event": "CONVEYOR_HANDOFF_TO_UR10", "actor": "conveyor_01", "recipient": "ur10_01", "object": "box_01", "pickup_reached_count": 1, "handoff_count": 1, "handoff": {"box": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "mode": "official_graph"}}
+{"sim_time_s": 27.75, "event": "UR10_GRIPPER_CLOSED", "actor": "ur10_01", "object": "box_01", "grasp_error_m": 0.15773696531116793, "dwell_seconds": 0.8, "motion_phase": "grasp_contact_hold", "conveyor_handoff": {"box": "box_01", "position": [-3.8215, -0.1001, 0.6], "travel_m": 1.4285, "mode": "official_graph"}}
+{"sim_time_s": 28.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8207, -0.0975, 0.6533], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 28.55, "event": "UR10_PICK_SUCCESS", "actor": "ur10_01", "object": "box_01", "grasp_error_m": 0.15773696531116793, "grasp_mode": "kinematic_suction_constraint", "motion_phase": "lift_clearance"}
+{"sim_time_s": 29.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8269, -0.0948, 0.7703], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 30.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8275, -0.0944, 0.7787], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 31.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8275, -0.0975, 0.7905], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 32.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8207, -0.0956, 0.7909], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 33.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8144, -0.0937, 0.791], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 34.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8062, -0.0912, 0.7907], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 35.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.801, -0.0895, 0.7903], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 36.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8007, -0.0887, 0.7902], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 37.0, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8007, -0.0878, 0.7901], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 38.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8007, -0.0874, 0.7901], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 39.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8009, -0.0869, 0.7866], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 40.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8015, -0.0876, 0.7802], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 41.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8024, -0.0884, 0.7725], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 42.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.8025, -0.0864, 0.7699], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 43.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.802, -0.0834, 0.7695], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 44.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.805, -0.0817, 0.7694], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 44.8, "event": "UR10_PLACE_START", "actor": "ur10_01", "object": "box_01", "target": "pallet_01", "motion_phase": "place_transfer"}
+{"sim_time_s": 45.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.7894, -0.0634, 0.7703], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 46.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.7255, 0.0295, 0.7656], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 47.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.6705, 0.1238, 0.7709], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 48.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.6081, 0.2417, 0.7914], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 49.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.5562, 0.3683, 0.824], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 50.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.525, 0.4822, 0.8594], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 51.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.501, 0.5927, 0.89], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 52.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.4742, 0.694, 0.9287], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 53.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.4535, 0.7984, 0.9646], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 54.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.4392, 0.9003, 0.9912], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 55.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.4217, 0.992, 1.0148], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 56.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.4166, 1.0724, 1.0212], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 57.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.4067, 1.1599, 1.007], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 58.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.3896, 1.2441, 0.9685], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 59.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.3596, 1.2739, 0.9617], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 60.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.3379, 1.2935, 0.9582], "travel_m": 1.4285, "state": "attached"}
+{"sim_time_s": 61.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.2, 1.4, 0.64], "travel_m": 1.4285, "state": "placed"}
+{"sim_time_s": 62.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.2, 1.4, 0.64], "travel_m": 1.4285, "state": "placed"}
+{"sim_time_s": 63.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.2, 1.4, 0.64], "travel_m": 1.4285, "state": "placed"}
+{"sim_time_s": 64.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.2, 1.4, 0.64], "travel_m": 1.4285, "state": "placed"}
+{"sim_time_s": 65.05, "event": "CONVEYOR_CARTON_PROGRESS", "actor": "box_01", "position": [-3.2, 1.4, 0.64], "travel_m": 1.4285, "state": "placed"}
+{"sim_time_s": 65.75, "event": "BOX_SETTLED_ON_PALLET", "actor": "box_01", "position": [-3.2, 1.4, 0.6400000000000001], "placement_error_m": 0.0, "on_pallet": true}
+{"sim_time_s": 65.75, "event": "UR10_PLACE_SUCCESS", "actor": "ur10_01", "object": "box_01", "target": "pallet_01", "placement_error_m": 0.0, "release_error_m": 0.17578456523478095, "grasp_mode": "kinematic_suction_constraint"}
+{"sim_time_s": 65.75, "event": "PALLETIZED", "actor": "pallet_01", "boxes": 1}
+{"sim_time_s": 65.75, "event": "TASK_COMPLETED", "task_id": "palletize_single_box", "boxes_placed": 1, "robot_mode": "isaac_single_manipulator_surface_gripper", "conveyor_mode": "official_graph", "conveyor_pickup_reached": 1, "conveyor_handoffs": 1, "conveyor_belt_distance_m": 22.995, "conveyor_cartons_delivered": 1}
+{"sim_time_s": 65.75, "event": "TASK_STARTED", "task_id": "dispatch_spot_after_palletized", "task_type": "wait_event", "business_zone": "dispatch"}
+{"sim_time_s": 65.75, "event": "SPOT_DISPATCHED", "reason": "PALLETIZED event"}
+{"sim_time_s": 65.75, "event": "TASK_COMPLETED", "task_id": "dispatch_spot_after_palletized", "waited_for_event": "PALLETIZED"}
+{"sim_time_s": 65.75, "event": "TASK_STARTED", "task_id": "clear_workcell_edge", "task_type": "navigate", "business_zone": "safety_staging"}
+{"sim_time_s": 68.2, "event": "TASK_COMPLETED", "task_id": "clear_workcell_edge", "zone": "safety_staging", "waypoint_error_m": 0.5329488136840178}
+{"sim_time_s": 68.2, "event": "TASK_STARTED", "task_id": "leave_workcell_safely", "task_type": "navigate", "business_zone": "safety_staging"}
+{"sim_time_s": 72.05, "event": "TASK_COMPLETED", "task_id": "leave_workcell_safely", "zone": "safety_staging", "waypoint_error_m": 0.5418548972573082}
+{"sim_time_s": 72.05, "event": "TASK_STARTED", "task_id": "navigate_pallet_inspection", "task_type": "navigate", "business_zone": "receiving_aisle"}
+{"sim_time_s": 79.85, "event": "TASK_COMPLETED", "task_id": "navigate_pallet_inspection", "zone": "receiving_aisle", "waypoint_error_m": 0.5426209355732378}
+{"sim_time_s": 79.85, "event": "TASK_STARTED", "task_id": "inspect_pallet", "task_type": "inspect", "business_zone": "pallet_inspection"}
+{"sim_time_s": 82.85, "event": "TASK_COMPLETED", "task_id": "inspect_pallet", "zone": "pallet_inspection", "inspection_seconds": 3.05, "waypoint_error_m": null}
+{"sim_time_s": 82.85, "event": "TASK_STARTED", "task_id": "enter_inspection_aisle", "task_type": "navigate", "business_zone": "pallet_inspection"}
+{"sim_time_s": 86.75, "event": "TASK_COMPLETED", "task_id": "enter_inspection_aisle", "zone": "pallet_inspection", "waypoint_error_m": 0.5434326591567119}
+{"sim_time_s": 86.75, "event": "TASK_STARTED", "task_id": "navigate_workcell_inspection", "task_type": "navigate", "business_zone": "pallet_inspection"}
+{"sim_time_s": 90.4, "event": "TASK_COMPLETED", "task_id": "navigate_workcell_inspection", "zone": "pallet_inspection", "waypoint_error_m": 0.5276420488355839}
+{"sim_time_s": 90.4, "event": "TASK_STARTED", "task_id": "inspect_workcell", "task_type": "inspect", "business_zone": "pallet_inspection"}
+{"sim_time_s": 93.4, "event": "TASK_COMPLETED", "task_id": "inspect_workcell", "zone": "pallet_inspection", "inspection_seconds": 3.05, "waypoint_error_m": null}
+{"sim_time_s": 93.4, "event": "TASK_STARTED", "task_id": "navigate_outbound_rack", "task_type": "navigate", "business_zone": "workcell"}
+{"sim_time_s": 95.7, "event": "TASK_COMPLETED", "task_id": "navigate_outbound_rack", "zone": "workcell", "waypoint_error_m": 0.5458881132339364}
+{"sim_time_s": 95.7, "event": "TASK_STARTED", "task_id": "inspect_outbound_rack", "task_type": "inspect", "business_zone": "workcell"}
+{"sim_time_s": 97.65, "event": "TASK_COMPLETED", "task_id": "inspect_outbound_rack", "zone": "workcell", "inspection_seconds": 2.0, "waypoint_error_m": null}
+{"sim_time_s": 97.65, "event": "TASK_STARTED", "task_id": "return_dispatch", "task_type": "navigate", "business_zone": "dispatch"}
+{"sim_time_s": 102.65, "event": "TASK_COMPLETED", "task_id": "return_dispatch", "zone": "dispatch", "waypoint_error_m": 0.5486195393854529}
+{"sim_time_s": 102.65, "event": "SCENARIO_SUCCESS"}

@@ -1,0 +1,118 @@
+{
+  "counts": {
+    "prims": 26514,
+    "collision_shapes": 3498,
+    "rigid_bodies": 27,
+    "kinematic_rigid_bodies": 1,
+    "dynamic_rigid_bodies": 26,
+    "mass_bodies": 26,
+    "surface_velocity_belts": 1,
+    "articulation_roots": 2
+  },
+  "examples": {
+    "collision_shapes": [
+      "/World/Warehouse/SM_floor27/SM_floor02/SM_floor02",
+      "/World/Warehouse/SM_floor28/SM_floor02/SM_floor02",
+      "/World/Warehouse/SM_floor29/SM_floor02/SM_floor02",
+      "/World/Warehouse/SM_floor30/SM_floor02/SM_floor02",
+      "/World/Warehouse/SM_floor31/SM_floor02/SM_floor02",
+      "/World/Warehouse/SM_floor32/SM_floor02/SM_floor02",
+      "/World/Warehouse/SM_CeilingA_6X14/SM_CeilingA_6X6/SM_CeilingA_6X6",
+      "/World/Warehouse/SM_CeilingA_6X15/SM_CeilingA_6X6/SM_CeilingA_6X6",
+      "/World/Warehouse/SM_CeilingA_6X16/SM_CeilingA_6X6/SM_CeilingA_6X6",
+      "/World/Warehouse/SM_CeilingA_6X17/SM_CeilingA_6X6/SM_CeilingA_6X6",
+      "/World/Warehouse/SM_CeilingA_6X18/SM_CeilingA_6X6/SM_CeilingA_6X6",
+      "/World/Warehouse/SM_CeilingA_6X19/SM_CeilingA_6X6/SM_CeilingA_6X6",
+      "/World/Warehouse/SM_WallA_InnerCorner9_88/SM_WallA_InnerCorner/SM_WallA_InnerCorner/Section0",
+      "/World/Warehouse/SM_WallA_InnerCorner9_88/SM_WallA_InnerCorner/SM_WallA_InnerCorner/Section1",
+      "/World/Warehouse/SM_WallA_InnerCorner11/SM_WallA_InnerCorner/SM_WallA_InnerCorner/Section0",
+      "/World/Warehouse/SM_WallA_InnerCorner11/SM_WallA_InnerCorner/SM_WallA_InnerCorner/Section1",
+      "/World/Warehouse/SM_WallA_InnerCorner12/SM_WallA_InnerCorner/SM_WallA_InnerCorner/Section0",
+      "/World/Warehouse/SM_WallA_InnerCorner12/SM_WallA_InnerCorner/SM_WallA_InnerCorner/Section1",
+      "/World/Warehouse/SM_WallA_6M3_94/SM_WallA_6M/SM_WallA_6M/Section0",
+      "/World/Warehouse/SM_WallA_6M3_94/SM_WallA_6M/SM_WallA_6M/Section1"
+    ],
+    "rigid_bodies": [
+      "/World/Spot/fl_hip",
+      "/World/Spot/fl_uleg",
+      "/World/Spot/fl_lleg",
+      "/World/Spot/fl_foot",
+      "/World/Spot/fr_hip",
+      "/World/Spot/fr_uleg",
+      "/World/Spot/fr_lleg",
+      "/World/Spot/fr_foot",
+      "/World/Spot/hl_hip",
+      "/World/Spot/hl_uleg",
+      "/World/Spot/hl_lleg",
+      "/World/Spot/hl_foot",
+      "/World/Spot/hr_hip",
+      "/World/Spot/hr_uleg",
+      "/World/Spot/hr_lleg",
+      "/World/Spot/hr_foot",
+      "/World/Spot/body",
+      "/World/Workcell/Conveyor_01/Belt",
+      "/World/Workcell/Ur10_01/base_link",
+      "/World/Workcell/Ur10_01/shoulder_link"
+    ],
+    "kinematic_rigid_bodies": [
+      "/World/Workcell/Conveyor_01/Belt"
+    ],
+    "dynamic_rigid_bodies": [
+      "/World/Spot/fl_hip",
+      "/World/Spot/fl_uleg",
+      "/World/Spot/fl_lleg",
+      "/World/Spot/fl_foot",
+      "/World/Spot/fr_hip",
+      "/World/Spot/fr_uleg",
+      "/World/Spot/fr_lleg",
+      "/World/Spot/fr_foot",
+      "/World/Spot/hl_hip",
+      "/World/Spot/hl_uleg",
+      "/World/Spot/hl_lleg",
+      "/World/Spot/hl_foot",
+      "/World/Spot/hr_hip",
+      "/World/Spot/hr_uleg",
+      "/World/Spot/hr_lleg",
+      "/World/Spot/hr_foot",
+      "/World/Spot/body",
+      "/World/Workcell/Ur10_01/base_link",
+      "/World/Workcell/Ur10_01/shoulder_link",
+      "/World/Workcell/Ur10_01/upper_arm_link"
+    ],
+    "mass_bodies": [
+      "/World/Spot/fl_hip",
+      "/World/Spot/fl_uleg",
+      "/World/Spot/fl_lleg",
+      "/World/Spot/fl_foot",
+      "/World/Spot/fr_hip",
+      "/World/Spot/fr_uleg",
+      "/World/Spot/fr_lleg",
+      "/World/Spot/fr_foot",
+      "/World/Spot/hl_hip",
+      "/World/Spot/hl_uleg",
+      "/World/Spot/hl_lleg",
+      "/World/Spot/hl_foot",
+      "/World/Spot/hr_hip",
+      "/World/Spot/hr_uleg",
+      "/World/Spot/hr_lleg",
+      "/World/Spot/hr_foot",
+      "/World/Spot/body",
+      "/World/Workcell/Ur10_01/base_link",
+      "/World/Workcell/Ur10_01/shoulder_link",
+      "/World/Workcell/Ur10_01/upper_arm_link"
+    ],
+    "surface_velocity_belts": [
+      "/World/Workcell/Conveyor_01/Belt"
+    ],
+    "articulation_roots": [
+      "/World/Spot",
+      "/World/Workcell/Ur10_01/root_joint"
+    ]
+  },
+  "roles": {
+    "static_environment": "CollisionAPI only",
+    "conveyor_belt": "CollisionAPI + kinematic RigidBodyAPI + PhysxSurfaceVelocityAPI",
+    "cartons": "CollisionAPI mesh shapes + dynamic RigidBodyAPI + MassAPI",
+    "robots": "USD articulation roots and their authored joint drives"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status": "SUCCESS",
+  "failure_reason": null,
+  "duration_s": 102.65,
+  "task_completion_ratio": 1.0,
+  "tasks_completed": 12,
+  "tasks_planned": 12,
+  "waypoint_success_ratio": 1.0,
+  "waypoints_reached": 7,
+  "waypoints_planned": 7,
+  "inspection_completion_ratio": 1.0,
+  "inspection_dwell_seconds": 8.1,
+  "route_length_m": 19.813,
+  "planned_route_length_m": 21.914,
+  "route_efficiency": 1.0,
+  "average_speed_mps": 0.193,
+  "max_speed_mps": 0.946,
+  "min_robot_height_m": 0.485,
+  "max_robot_tilt_degrees": 3.08,
+  "final_waypoint_error_m": 0.549,
+  "criteria": {
+    "min_task_completion_ratio": true,
+    "min_waypoint_success_ratio": true,
+    "min_inspection_completion_ratio": true,
+    "min_route_efficiency": true,
+    "min_robot_height_m": true,
+    "max_duration_seconds": true,
+    "max_final_waypoint_error_m": true,
+    "max_robot_tilt_degrees": true
+  },
+  "evaluation_passed": true
+}

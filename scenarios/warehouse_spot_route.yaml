@@ -1,0 +1,122 @@
+scenario:
+  name: warehouse_spot_route_01
+  description: >
+    Route-only validation in the authored Full Warehouse. Spot clears the
+    fulfillment workcell, enters the receiving aisle, inspects a pallet pose,
+    traverses the inspection aisle, and returns to dispatch.
+
+environment:
+  usd: /assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/full_warehouse.usd
+
+assets:
+  allow_unresolved: false
+  required_files:
+    - /assets/Isaac/6.0/Isaac/Robots/BostonDynamics/spot/spot.usd
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_policy.pt
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml
+
+simulation:
+  physics_dt: 0.002
+  app_dt: 0.02
+  policy_decimation: 10
+  device: cuda
+  warmup_seconds: 2.0
+  max_duration_seconds: 120.0
+  renderer: RaytracedLighting
+
+actors:
+  spot:
+    type: spot
+    spawn:
+      position: [-2.0, 0.0, 0.8]
+      yaw_degrees: 0.0
+    controller:
+      type: spot_flat_terrain_policy
+      max_forward_speed_mps: 0.65
+      max_lateral_speed_mps: 0.30
+      max_yaw_rate_rps: 0.65
+
+tasks:
+  - id: clear_workcell_edge
+    type: navigate
+    actor: spot
+    target: [0.0, 0.0]
+    tolerance_m: 0.55
+    business_zone: safety_staging
+  - id: leave_workcell
+    type: navigate
+    actor: spot
+    target: [0.0, -3.0]
+    tolerance_m: 0.55
+    business_zone: safety_staging
+  - id: receiving_aisle
+    type: navigate
+    actor: spot
+    target: [-6.0, -3.0]
+    tolerance_m: 0.55
+    business_zone: receiving
+  - id: inspect_pallet_pose
+    type: inspect
+    actor: spot
+    duration_seconds: 3.0
+    business_zone: pallet_inspection
+  - id: enter_inspection_aisle
+    type: navigate
+    actor: spot
+    target: [-6.0, 0.0]
+    tolerance_m: 0.55
+    business_zone: pallet_inspection
+  - id: workcell_inspection_pose
+    type: navigate
+    actor: spot
+    target: [-8.0, 1.5]
+    tolerance_m: 0.55
+    business_zone: workcell
+  - id: inspect_workcell
+    type: inspect
+    actor: spot
+    duration_seconds: 3.0
+    business_zone: workcell
+  - id: return_dispatch
+    type: navigate
+    actor: spot
+    target: [-3.5, 1.5]
+    tolerance_m: 0.55
+    business_zone: dispatch
+
+success:
+  - type: all_tasks_completed
+
+failure:
+  - type: robot_fallen
+    actor: spot
+    min_height_m: 0.25
+    max_tilt_degrees: 60.0
+  - type: timeout
+    seconds: 120.0
+
+evaluation:
+  min_task_completion_ratio: 1.0
+  min_waypoint_success_ratio: 1.0
+  min_inspection_completion_ratio: 1.0
+  min_route_efficiency: 0.50
+  max_duration_seconds: 120.0
+  max_final_waypoint_error_m: 0.55
+  min_robot_height_m: 0.25
+  max_robot_tilt_degrees: 60.0
+
+recording:
+  capture_hz: 5
+  resolution: [960, 540]
+  rgb: true
+  depth: false
+  capture_roles: [hero]
+  rt_subframes: 1
+  make_video: true
+  camera:
+    position: [-8.5, -8.5, 5.5]
+    look_at: [-3.5, 0.0, 0.8]
+    focal_length: 35.0
+  roles:
+    hero:
+      resolution: [960, 540]

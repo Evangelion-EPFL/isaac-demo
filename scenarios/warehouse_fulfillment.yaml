@@ -1,0 +1,20 @@
+# Phase-two business scenario. It documents the event contract for the future
+# UR10/conveyor adapter and intentionally is not accepted by the first runner.
+scenario:
+  name: warehouse_fulfillment_01
+  description: Conveyor-fed palletizing followed by Spot workcell inspection.
+
+environment:
+  usd: /assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/full_warehouse.usd
+
+actors:
+  conveyor_01: {type: conveyor}
+  ur10_01: {type: ur10}
+  spot: {type: spot}
+
+tasks:
+  - {id: start_conveyor, type: conveyor, actor: conveyor_01, action: start}
+  - {id: wait_for_box, type: wait_for_condition, condition: {type: object_in_zone, object: box_01, zone: pickup_zone}}
+  - {id: palletize_box, type: pick_place, actor: ur10_01, object: box_01, target: pallet_01}
+  - {id: inspect_workcell, type: navigate, actor: spot, target: [10.0, 1.0]}
+  - {id: inspect_pallet, type: inspect, actor: spot, duration_seconds: 2.0}

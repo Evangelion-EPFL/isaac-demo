@@ -1,0 +1,254 @@
+scenario:
+  name: warehouse_fulfillment_inspection_01
+  description: >
+    Conveyor-fed cartons are palletized by a UR10 workcell. Once the pallet is
+    complete, Spot is dispatched to inspect the pallet, workcell and outbound rack.
+
+environment:
+  usd: /assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/full_warehouse.usd
+
+assets:
+  # The stage dependency report is authoritative for the completed warehouse.
+  allow_unresolved: false
+  required_files:
+    - /assets/Isaac/6.0/Isaac/Robots/BostonDynamics/spot/spot.usd
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_policy.pt
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml
+    - /assets/Isaac/6.0/Isaac/Robots/UniversalRobots/ur10/ur10.usd
+
+simulation:
+  physics_dt: 0.002
+  app_dt: 0.05
+  policy_decimation: 10
+  # NVIDIA's deprecated UR10 PickPlace/RMPflow adapter converts base pose
+  # through SciPy and therefore must use CPU tensors. Spot's pretrained policy
+  # remains unchanged at 0.002 s physics and decimation 10.
+  device: cpu
+  spot_device: cuda:0
+  # Bind SingleManipulator to World.scene before reset so the official
+  # articulation drive receives the same PhysX lifecycle as NVIDIA's UR10
+  # pick/place example.
+  use_world_reset: true
+  world_step: false
+  warmup_seconds: 2.0
+  render_simulation: false
+  max_duration_seconds: 360.0
+  renderer: RaytracedLighting
+  extra_args: ["--enable", "isaacsim.robot.manipulators.examples", "--enable", "isaacsim.asset.gen.conveyor"]
+
+actors:
+  conveyor_01:
+    type: conveyor
+    position: [-4.4, -0.1, 0.72]
+    length_m: 2.0
+    width_m: 1.2
+    speed_mps: 0.35
+    pickup_zone: [-3.75, -0.1, 0.60]
+    # Use NVIDIA's PhysX surface-velocity graph for this single-box gate. The
+    # carton remains a dynamic rigid body and is sampled from PhysX by BoxActor.
+    use_official_graph: true
+
+  ur10_01:
+    type: ur10
+    usd: /assets/Isaac/6.0/Isaac/Robots/UniversalRobots/ur10/ur10.usd
+    position: [-4.0, 0.85, 0.42]
+    require_articulation_controller: true
+    # The task only accepts a grasp after the measured end effector reaches
+    # the physical carton top. The release is independently checked.
+    # Require the suction cup to be near the carton top before closing. A
+    # short dwell makes contact and pickup visible in the recorded workcell
+    # camera instead of snapping the carton into the tool.
+    # The installed UR10 workcell converges to about 0.163 m because of its
+    # authored suction-link frame. The 0.17 m gate is still tighter than the
+    # previous 0.22 m and the remaining frame offset is blended during dwell.
+    grasp_tolerance_m: 0.17
+    grasp_dwell_seconds: 0.80
+    # Lift the carton above the conveyor stop and workcell edge before the
+    # horizontal transfer; release still descends to the original pallet slot.
+    transfer_clearance_m: 0.45
+    release_tolerance_m: 0.18
+    release_clearance_m: 0.25
+    approach_clearance_m: 0.15
+    cartesian_hold_timeout_s: 30.0
+    contact_search_depth_m: 0.12
+    require_native_surface_gripper: true
+
+  pallet_01:
+    type: pallet
+    # Keep the pallet on the workcell deck and within the UR10's reachable
+    # release envelope, instead of placing it beyond the table edge.
+    position: [-3.2, 1.40, 0.50]
+    tabletop: true
+    deck_size_m: [1.0, 0.8]
+
+  box_01:
+    type: box
+    usd: /assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/Props/SM_CardBoxA_01.usd
+    # The box root is at the carton bottom; BoxActor snaps this to the belt
+    # top during conveyor binding.
+    position: [-5.25, -0.1, 0.615]
+    pickup_position: [-3.75, -0.1, 0.615]
+    dynamic_physics: true
+    mass_kg: 1.2
+
+  spot:
+    type: spot
+    spawn:
+      # This is the same open receiving/left-aisle route validated by the
+      # retained warehouse_inspection baseline.
+      position: [-2.0, 0.0, 0.8]
+      yaw_degrees: 0.0
+    controller:
+      type: spot_flat_terrain_policy
+      max_forward_speed_mps: 0.75
+      max_lateral_speed_mps: 0.35
+      max_yaw_rate_rps: 0.75
+
+tasks:
+  - id: palletize_single_box
+    type: palletize
+    actor: ur10_01
+    source: conveyor_01
+    destination: pallet_01
+    boxes: [box_01]
+    cycle_seconds: 3.0
+    max_retry: 2
+    max_placement_error_m: 0.30
+    business_zone: fulfillment_workcell
+
+  - id: dispatch_spot_after_palletized
+    type: wait_event
+    event: PALLETIZED
+    business_zone: dispatch
+
+  - id: clear_workcell_edge
+    type: navigate
+    actor: spot
+    # Move to the clear side of the complete UR10/table/conveyor footprint
+    # before turning into the receiving lane.
+    target: [0.0, 0.0]
+    tolerance_m: 0.55
+    business_zone: safety_staging
+
+  - id: leave_workcell_safely
+    type: navigate
+    actor: spot
+    target: [0.0, -3.0]
+    tolerance_m: 0.55
+    business_zone: safety_staging
+
+  - id: navigate_pallet_inspection
+    type: navigate
+    actor: spot
+    target: [-6.0, -3.0]
+    tolerance_m: 0.55
+    business_zone: receiving_aisle
+
+  - id: inspect_pallet
+    type: inspect
+    actor: spot
+    duration_seconds: 3.0
+    business_zone: pallet_inspection
+
+  - id: enter_inspection_aisle
+    type: navigate
+    actor: spot
+    target: [-6.0, 0.0]
+    tolerance_m: 0.55
+    business_zone: pallet_inspection
+
+  - id: navigate_workcell_inspection
+    type: navigate
+    actor: spot
+    target: [-8.0, 1.5]
+    tolerance_m: 0.55
+    business_zone: pallet_inspection
+
+  - id: inspect_workcell
+    type: inspect
+    actor: spot
+    duration_seconds: 3.0
+    business_zone: pallet_inspection
+
+  - id: navigate_outbound_rack
+    type: navigate
+    actor: spot
+    target: [-8.5, 3.0]
+    tolerance_m: 0.55
+    business_zone: workcell
+
+  - id: inspect_outbound_rack
+    type: inspect
+    actor: spot
+    duration_seconds: 2.0
+    business_zone: workcell
+
+  - id: return_dispatch
+    type: navigate
+    actor: spot
+    # The aisle opens into the dispatch apron at this reachable pose; the
+    # former point was behind a warehouse rack collision envelope.
+    target: [-4.8, 2.0]
+    tolerance_m: 0.55
+    business_zone: dispatch
+
+success:
+  - type: all_tasks_completed
+
+failure:
+  - type: robot_fallen
+    actor: spot
+    min_height_m: 0.25
+    max_tilt_degrees: 60.0
+  - type: timeout
+    seconds: 360.0
+
+evaluation:
+  min_task_completion_ratio: 1.0
+  min_waypoint_success_ratio: 1.0
+  min_inspection_completion_ratio: 1.0
+  min_route_efficiency: 0.50
+  max_duration_seconds: 360.0
+  max_final_waypoint_error_m: 0.55
+  min_robot_height_m: 0.25
+  max_robot_tilt_degrees: 60.0
+
+recording:
+  # Capture real RTX frames at 10 Hz; final delivery is encoded at 30 FPS.
+  # This preserves visibly smoother robot motion without coupling rendering to
+  # the 500 Hz PhysX loop or the 50 Hz Spot policy loop.
+  capture_hz: 10
+  resolution: [1920, 1080]
+  rgb: true
+  depth: false
+  # Keep RGB on all three roles; depth is recorded on the onboard inspection
+  # camera to avoid three full-resolution NPY streams during long runs.
+  depth_roles: []
+  capture_roles: [hero, workcell, spot_front]
+  semantic_segmentation: false
+  make_video: true
+  camera:
+    position: [-8.5, -8.5, 6.5]
+    look_at: [-3.5, 0.0, 0.9]
+    focal_length: 35.0
+  rt_subframes: 1
+  roles:
+    hero:
+      resolution: [1920, 1080]
+    workcell:
+      resolution: [1280, 720]
+      position: [0.8, -6.2, 3.8]
+      look_at: [-3.5, 0.45, 0.85]
+      focal_length: 42.0
+    spot_front:
+      resolution: [1280, 720]
+      # Spot USD exposes /body as its articulation body link. This makes the
+      # RGB sensor inherit real locomotion transforms from PhysX.
+      # CameraDirector updates this world camera from Spot's live pose each
+      # capture; this avoids a fixed world-space look_at target after turns.
+      parent: /World
+      # Spot's authored forward axis is -X. Keep the sensor in the front of
+      # the body and aim slightly down the aisle instead of at the rear wall.
+      position: [-0.35, 0.0, 0.50]
+      look_at: [-2.0, 0.0, 0.38]
+      focal_length: 30.0

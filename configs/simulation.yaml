@@ -1,0 +1,17 @@
+simulation:
+  physics_dt: 0.002
+  app_dt: 0.02
+  renderer: RaytracedLighting
+  width: 1280
+  height: 720
+  device: cuda
+  warmup_seconds: 2.0
+  max_duration_seconds: 60.0
+
+recording:
+  capture_hz: 10
+  resolution: [1280, 720]
+  rgb: true
+  depth: true
+  semantic_segmentation: true
+  make_video: true

@@ -1,0 +1,81 @@
+scenario:
+  name: ur10_closed_loop_smoke_01
+  description: "One-carton controller smoke: conveyor transport, UR10 articulation drive and suction pick/place."
+environment:
+  usd: /workspace/warehouse_demo/assets/warehouse_sdg_stage.usda
+assets:
+  allow_unresolved: true
+  max_unresolved: 200
+  required_files:
+    - /assets/Isaac/6.0/Isaac/Robots/UniversalRobots/ur10/ur10.usd
+    - /assets/Isaac/6.0/Isaac/Robots/BostonDynamics/spot/spot.usd
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_policy.pt
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml
+simulation:
+  physics_dt: 0.002
+  app_dt: 0.02
+  # The deprecated NVIDIA UR10 PickPlace/RMPflow controller passes the base
+  # pose through SciPy and therefore requires a CPU PhysX tensor backend.
+  device: cpu
+  use_native_physics_device: false
+  use_world_reset: false
+  render_simulation: false
+  warmup_seconds: 1.0
+  max_duration_seconds: 45.0
+  renderer: RaytracedLighting
+  extra_args: ["--enable", "isaacsim.robot.manipulators.examples", "--enable", "isaacsim.asset.gen.conveyor", "--/renderer/multiGpu/enabled=False", "--/rtx/post/dlss/execMode=0"]
+actors:
+  conveyor_01:
+    type: conveyor
+    position: [-4.4, -0.1, 0.72]
+    length_m: 2.0
+    width_m: 1.2
+    speed_mps: 0.35
+    pickup_zone: [-3.55, -0.1, 0.92]
+    use_official_graph: false
+  ur10_01:
+    type: ur10
+    usd: /assets/Isaac/6.0/Isaac/Robots/UniversalRobots/ur10/ur10.usd
+    position: [-4.0, 0.85, 0.42]
+    require_articulation_controller: true
+  pallet_01:
+    type: pallet
+    position: [-3.8, 1.8, 0.18]
+  box_01:
+    type: box
+    usd: /assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/Props/SM_CardBoxA_01.usd
+    position: [-5.25, -0.1, 0.95]
+    pickup_position: [-3.55, -0.1, 0.95]
+    dynamic_physics: true
+    mass_kg: 1.2
+  spot:
+    type: spot
+    spawn:
+      position: [1.5, 3.0, 0.8]
+      yaw_degrees: 0.0
+    controller:
+      type: spot_flat_terrain_policy
+tasks:
+  - id: palletize_one_box
+    type: palletize
+    actor: ur10_01
+    source: conveyor_01
+    destination: pallet_01
+    boxes: [box_01]
+    cycle_seconds: 8.0
+    max_placement_error_m: 0.20
+  - id: wait_palletized
+    type: wait_event
+    event: PALLETIZED
+success:
+  - type: all_tasks_completed
+failure:
+  - type: timeout
+    seconds: 90.0
+recording:
+  capture_hz: 2
+  resolution: [320, 180]
+  rgb: false
+  depth: false
+  capture_roles: []
+  make_video: false

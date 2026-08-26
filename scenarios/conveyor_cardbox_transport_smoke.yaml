@@ -1,0 +1,64 @@
+scenario:
+  name: conveyor_cardbox_transport_smoke_01
+  description: "ScenarioRunner validation: official conveyor graph transports production CardBox to pickup zone."
+environment:
+  usd: /workspace/warehouse_demo/assets/warehouse_sdg_stage.usda
+assets:
+  allow_unresolved: true
+  max_unresolved: 200
+  required_files:
+    - /assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/Props/SM_CardBoxA_01.usd
+    - /assets/Isaac/6.0/Isaac/Robots/BostonDynamics/spot/spot.usd
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_policy.pt
+    - /assets/Isaac/6.0/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml
+simulation:
+  physics_dt: 0.002
+  app_dt: 0.02
+  # Keep Isaac Sim's default CUDA backend. This matches NVIDIA's native
+  # conveyor graph and UR10 examples while the scene itself remains 500 Hz.
+  device: cuda
+  use_native_physics_device: true
+  warmup_seconds: 1.0
+  max_duration_seconds: 20.0
+  renderer: RaytracedLighting
+  extra_args: ["--enable", "isaacsim.asset.gen.conveyor"]
+actors:
+  conveyor_01:
+    type: conveyor
+    position: [-4.4, -0.1, 0.72]
+    length_m: 2.0
+    width_m: 1.2
+    speed_mps: 0.35
+    pickup_zone: [-3.55, -0.1, 0.92]
+    use_official_graph: true
+  box_01:
+    type: box
+    usd: /assets/Isaac/6.0/Isaac/Environments/Simple_Warehouse/Props/SM_CardBoxA_01.usd
+    position: [-5.25, -0.1, 0.95]
+    pickup_position: [-3.55, -0.1, 0.95]
+    dynamic_physics: true
+    mass_kg: 1.2
+  spot:
+    type: spot
+    spawn:
+      position: [1.5, 3.0, 0.8]
+      yaw_degrees: 0.0
+    controller:
+      type: spot_flat_terrain_policy
+tasks:
+  - id: transport_cardbox_to_pickup_zone
+    type: conveyor_transport
+    actor: conveyor_01
+    box: box_01
+success:
+  - type: all_tasks_completed
+failure:
+  - type: timeout
+    seconds: 20.0
+recording:
+  capture_hz: 1
+  resolution: [640, 360]
+  rgb: false
+  depth: false
+  capture_roles: []
+  make_video: false
